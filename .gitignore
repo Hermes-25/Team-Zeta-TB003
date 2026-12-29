@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.py[cod]
+*.mp4
+*.webm
+.DS_Store
+.env*
+*.log
+predictions.csv
+*.bundle
+private/
