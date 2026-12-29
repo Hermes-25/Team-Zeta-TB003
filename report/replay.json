@@ -1,0 +1,218 @@
+[
+  {
+    "policy": "core",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.185,
+    "sha256": "85686b8fd1af9359bcde9858c527ac03c07d036114c41d5b86d6fa4ba0876353"
+  },
+  {
+    "policy": "cushion",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.171,
+    "sha256": "9152591c4cf58da468067f139e1fe94dbcbacef0776cdf2c5112a073f1dc9711"
+  },
+  {
+    "policy": "floor",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.064,
+    "sha256": "3b91c953c04a134eb98242e572217c2c2ceecf1cac7125ab2a39aac016337789"
+  },
+  {
+    "policy": "audit",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.244,
+    "sha256": "144be7300fe71689ac8eb0cdb145e3b4675a5b3d10ccde53ab96c99ba9f1c560"
+  },
+  {
+    "policy": "exposure",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.133,
+    "sha256": "a7b6923ce5d8571cf35efd62a8145db54bf093a14b329fe0c2def68e3ab9437f"
+  },
+  {
+    "policy": "tail",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.145,
+    "sha256": "8465f2e985860f66d625f2d386bfd39e4e5598215d55fe0f8a27504eca59bf42"
+  },
+  {
+    "policy": "stress",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.124,
+    "sha256": "b9528dda0e5c67c1829e275760111fe19fc7abddd324e0300ee1bed27e8690f3"
+  },
+  {
+    "policy": "cycles",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.117,
+    "sha256": "b80bffae8bcde82208a2f3622af09d76f89827ce460ff9d6258fe76864c3c034"
+  },
+  {
+    "policy": "lexicon",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.147,
+    "sha256": "374c2709eb2a6b02aa995c6fb629fcc673113c2976d999b0c18dee3ffe537015"
+  },
+  {
+    "policy": "lexicon+curve",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.16,
+    "sha256": "09712eb4858867a4cf1286f921c6acdc689a45de6c5045866f9f1eef19c530e1"
+  },
+  {
+    "policy": "lexicon+margin",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.116,
+    "sha256": "0f64fce77481b44f259bc6cf9b85f02032804eb949cbf8841f077a563f2ace6b"
+  },
+  {
+    "policy": "narrow",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.096,
+    "sha256": "55aacce30291d64430846da907b6710aa929bf354b256b5bc76f63b44d19384b"
+  },
+  {
+    "policy": "tail+curve",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.107,
+    "sha256": "4c20fb212ed4cf88547f39bbcdba73b852e17beb14175068e033bf466b2965cd"
+  },
+  {
+    "policy": "tail+curve+stock",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.182,
+    "sha256": "063b902d213d33e0b80affcc1e2f6c1878b335521e77fe61883e8bf889e4aef8"
+  },
+  {
+    "policy": "tail+curve+invoice",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.212,
+    "sha256": "3ff9724076ce2b8ec7dc073de0c8bf2f25633352e465c14dd9de813766503bc4"
+  },
+  {
+    "policy": "tail+curve+trade",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.072,
+    "sha256": "32e36a375cd265b7ffa03eddb6f3e44342e194a1209342eaea028cc1aca8874a"
+  },
+  {
+    "policy": "tail+curve+shrink",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.068,
+    "sha256": "703d52a411a1214d0600834325e832220fa437447200930c96b206dc3c8fa5fb"
+  },
+  {
+    "policy": "tail+curve+trade+trend",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.091,
+    "sha256": "114c8809889c19fceb7e9576c0e628b94fd1ef2ddc7bab35113fcd5c46c3bec5"
+  },
+  {
+    "policy": "tail+curve+trade+robust",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.121,
+    "sha256": "ea811323dbb06c32946c6181e308fb1556e7089c453af84db7984ca09704f0cf"
+  },
+  {
+    "policy": "tail+curve+verified",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.169,
+    "sha256": "43f6fc693c345d161ed661c3aa63944346f811ad6ecd4147dd735f7d82a32973"
+  },
+  {
+    "policy": "tail+curve+linked",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.097,
+    "sha256": "f6b6e0ccd31da73f79f2e5970fdf8e4593aa53da72c94225f934887ed6e6905a"
+  },
+  {
+    "policy": "tail+curve+shrink+verified",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.129,
+    "sha256": "b662b9d3a0d8757afef0473f424f9f6fa2afa7eecf9c37eafcfc626cbc5b3944"
+  },
+  {
+    "policy": "tail+curve+shrink+merchant",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.102,
+    "sha256": "d4e4543fc89afaacf88de912537c28f643bada9d40c67bbafacd0321f96786f6"
+  },
+  {
+    "policy": "tail+curve+shrink+verified+wholesale",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.189,
+    "sha256": "4cc15e2aa810a2e4b06a50aad379a143e0bb706b51cdc710c6fc6b0f75ada585"
+  },
+  {
+    "policy": "tail+curve+shrink+verified+prorate",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.174,
+    "sha256": "1e29423c6cdb2a569da0a0c3c30d136a6bb29b031cdde00ad4cc7f8819fceada"
+  },
+  {
+    "policy": "tail+curve+shrink+verified+robust",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.149,
+    "sha256": "c7401f672183e139b38adb0948be485bc4cc2d2a77647600ff9793c144bdca11"
+  },
+  {
+    "policy": "tail+curve+shrink+verified+blend",
+    "checker": "PASSED",
+    "byte_identical": true,
+    "summary": "score on these cases: 100.0 / 100   over_lend_rate 0.000, under_lend_rate 0.000, coverage 1.000, degradation_penalty 0.000",
+    "total_seconds": 1.122,
+    "sha256": "acaa1768c085749ef71702c8a8515c5dd10ef07967acf98852c4efba6c38d713"
+  }
+]

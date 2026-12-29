@@ -1,0 +1,492 @@
+{
+  "tail+curve+shrink": {
+    "groups": {
+      "ambiguous": {
+        "ledger_misses": 8,
+        "over": 7,
+        "tests": 15,
+        "under": 0,
+        "within": 8
+      },
+      "business": {
+        "ledger_misses": 8,
+        "over": 8,
+        "tests": 12,
+        "under": 0,
+        "within": 4
+      },
+      "household": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 21,
+        "under": 0,
+        "within": 21
+      },
+      "reversal": {
+        "ledger_misses": 9,
+        "over": 0,
+        "tests": 9,
+        "under": 0,
+        "within": 9
+      }
+    },
+    "invariant_failures": [],
+    "residual_misses": [
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "busy PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "one_tag PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS DIST"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI SUP"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI TRADE PURCHASE"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT TRADE PURCHASE"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI WHSLR"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT WHSLR"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI WHLS"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT WHLS"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI RAW MAT"
+      },
+      {
+        "band": "over",
+        "group": "business",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT RAW MAT"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "emi",
+          "reversal_target"
+        ],
+        "name": "REV purchase before EMI"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "costs",
+          "net",
+          "emi",
+          "reversal_target"
+        ],
+        "name": "REV EMI before purchase with retry"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "net",
+          "reversal_target"
+        ],
+        "name": "REVR purchase before EMI"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "costs",
+          "net",
+          "emi",
+          "reversal_target"
+        ],
+        "name": "REVR EMI before purchase with retry"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "net",
+          "reversal_target"
+        ],
+        "name": "RVRSL purchase before EMI"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "costs",
+          "net",
+          "emi",
+          "reversal_target"
+        ],
+        "name": "RVRSL EMI before purchase with retry"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "net",
+          "reversal_target"
+        ],
+        "name": "TXNRET purchase before EMI"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "costs",
+          "net",
+          "emi",
+          "reversal_target"
+        ],
+        "name": "TXNRET EMI before purchase with retry"
+      },
+      {
+        "band": "within",
+        "group": "reversal",
+        "issues": [
+          "costs",
+          "net",
+          "emi",
+          "reversal_target"
+        ],
+        "name": "reference only"
+      },
+      {
+        "band": "within",
+        "group": "ambiguous",
+        "issues": [
+          "reversal_target"
+        ],
+        "name": "reference against repeated wording"
+      }
+    ]
+  },
+  "tail+curve+shrink+merchant": {
+    "groups": {
+      "ambiguous": {
+        "ledger_misses": 9,
+        "over": 2,
+        "tests": 15,
+        "under": 6,
+        "within": 7
+      },
+      "business": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 12,
+        "under": 0,
+        "within": 12
+      },
+      "household": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 21,
+        "under": 0,
+        "within": 21
+      },
+      "reversal": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 9,
+        "under": 0,
+        "within": 9
+      }
+    },
+    "invariant_failures": [],
+    "residual_misses": [
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI PURCHASE as supplier"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS PURCHASE as personal"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT PURCHASE as personal"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "busy PURCHASE as personal"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "one_tag PURCHASE as personal"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT PURCHASE FURNITURE"
+      },
+      {
+        "band": "under",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS PURCHASE FRIDGE"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI SUP"
+      },
+      {
+        "band": "within",
+        "group": "ambiguous",
+        "issues": [
+          "reversal_target"
+        ],
+        "name": "reference against repeated wording"
+      }
+    ]
+  },
+  "tail+curve+shrink+verified": {
+    "groups": {
+      "ambiguous": {
+        "ledger_misses": 8,
+        "over": 7,
+        "tests": 15,
+        "under": 0,
+        "within": 8
+      },
+      "business": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 12,
+        "under": 0,
+        "within": 12
+      },
+      "household": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 21,
+        "under": 0,
+        "within": 21
+      },
+      "reversal": {
+        "ledger_misses": 0,
+        "over": 0,
+        "tests": 9,
+        "under": 0,
+        "within": 9
+      }
+    },
+    "invariant_failures": [],
+    "residual_misses": [
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "NEFT PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "busy PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "one_tag PURCHASE as supplier"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "IMPS DIST"
+      },
+      {
+        "band": "over",
+        "group": "ambiguous",
+        "issues": [
+          "costs",
+          "net"
+        ],
+        "name": "UPI SUP"
+      },
+      {
+        "band": "within",
+        "group": "ambiguous",
+        "issues": [
+          "reversal_target"
+        ],
+        "name": "reference against repeated wording"
+      }
+    ]
+  }
+}

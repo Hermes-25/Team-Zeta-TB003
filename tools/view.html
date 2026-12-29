@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Hisaab · Paycheque Finder</title>
+<style>
+:root {
+  --paper:#f6f4ec; --card:#fffefa; --ink:#132e34; --muted:#526866; --line:#dedfd6;
+  --green:#00765d; --mint:#e1f3eb; --night:#093c3d; --amber:#eda638; --rust:#92501e;
+  --pad:clamp(18px,1.94vw,31px); --gap:clamp(14px,1.36vw,24px);
+  font:15px/1.42 "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", Arial, sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--paper); color:var(--ink)
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd {margin:0}
+[hidden]{display:none!important}
+button,select {font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0}
+select,button {border-radius:7px}
+button {display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+button:hover:not(:disabled),select:hover {background:#e9efe9}
+button:disabled {opacity:.32;cursor:default}
+:focus-visible {outline:3px solid #c27f10;outline-offset:2px}
+svg {display:block;flex:none}
+h1,.serif {font-family:Georgia,"Times New Roman",serif}
+h2 {font-size:20px;line-height:1.25;letter-spacing:-.45px;font-weight:650}
+h3 {font-size:15px;font-weight:650}
+:lang(hi) h2,:lang(hi) h3,:lang(hi) p {letter-spacing:normal; line-height:1.46}
+small {font-size:12px}
+.wrap {width:min(95%,1460px);margin:auto}
+.top {background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap,.flex,.end,.nav,.brand,.langs,.spread {display:flex;align-items:center}
+.top .wrap,.spread {justify-content:space-between}
+.top .wrap {min-height:73px;gap:14px}
+.brand {gap:10px}
+h1 {font-size:33px;letter-spacing:-1.6px;font-weight:normal}
+.identity {border-left:1px solid #cbd4c8;padding-left:16px;margin-left:8px;font-size:13px;line-height:1.45;font-weight:600}
+.identity small {display:block;font-size:10px;letter-spacing:1.3px;color:var(--muted)}
+.nav,.langs {border:1px solid #cbd4cb;border-radius:9px}
+.icon {height:33px;width:34px;flex-shrink:0}
+.nav .icon {height:37px}
+.nav select {font-size:14px;min-width:195px;max-width:264px;padding:7px 8px;font-weight:600}
+.navlabel,.eyebrow {font-size:11px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;line-height:1.4}
+.navlabel {margin-right:12px;color:var(--muted)}
+:lang(hi) .navlabel,:lang(hi) .eyebrow {font-size:13px;letter-spacing:0}
+.end {gap:16px}
+.langs {padding:2px}
+.langs button {height:31px;min-width:48px;font-size:14px;font-weight:600}
+.langs [aria-pressed="true"],.langs [aria-pressed="true"]:hover {background:var(--night);color:white}
+#audit {font-size:14px;font-weight:600;gap:9px;padding:8px 2px}
+#audit::after {content:"";width:31px;height:18px;border-radius:20px;background:radial-gradient(circle at 9px,#fff 6px,transparent 7px),#869793}
+#audit[aria-checked="true"]::after {background:radial-gradient(circle at 22px,#fff 6px,transparent 7px),var(--green)}
+main {display:grid;grid-template-columns:minmax(340px,31.3%) minmax(0,1fr);gap:var(--gap);padding:var(--gap) 0 0}
+.card {border-radius:17px;border:1px solid var(--line);background:var(--card);box-shadow:0 2px 4px #43370b04;min-width:0}
+.borrower {grid-row:span 2;display:flex;flex-direction:column;border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.hero {position:relative;overflow:hidden;border-radius:17px 17px 0 0;color:#fffef8;background:var(--night);padding:22px var(--pad) 21px}
+.hero::before {content:"";position:absolute;width:323px;height:323px;right:-179px;top:-155px;border-radius:50%;
+  background:repeating-radial-gradient(circle at center,transparent 0 7px,#7ed4af36 7.5px 8px,transparent 8.5px 10px);pointer-events:none}
+.hero .eyebrow {display:flex;align-items:center;gap:9px;color:#bde9d7}
+.hero .eyebrow::before {content:"";width:16px;height:2px;background:#ffbe57}
+.hero h2 {font-size:19px;font-weight:500;margin:17px 0 1px;letter-spacing:0}
+#room {font-size:clamp(52px,4.95vw,74px);letter-spacing:-2.4px;line-height:1.08;font-weight:normal;white-space:nowrap}
+#room span {font-size:.53em;letter-spacing:-1px}
+#equation {font-size:14px;margin-top:13px;color:#d6ede3;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#equation b {font-size:16px;color:white;font-weight:600}
+#equation .minus {font-size:18px;color:#ffcb76}
+.details {padding:18px var(--pad) 0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.5}
+dl>div+div {margin-top:8px}
+dd {font-weight:650;white-space:nowrap}
+.income dd {font-size:18px}
+.income p,.note p,.policy,.review p {font-size:14px;color:var(--muted);margin-top:8px;line-height:1.43}
+.note {background:#fff3da;border-radius:10px;padding:12px 14px;color:#714417}
+.note p {color:#664519;margin-top:4px}
+.note h3 {display:flex;gap:8px;align-items:center}
+.review {padding:16px 0 20px;border-top:1px solid var(--line)}
+.review p {margin-top:5px}
+.review dl {font-size:14px;margin-top:8px}
+.review dl>div+div {margin-top:5px}
+.review .eyebrow {color:var(--green)}
+.flow {padding:20px var(--pad)}
+.flow h2 {display:flex;align-items:center;gap:12px}
+.flow .eyebrow {color:var(--green);border-right:1px solid #c6d1c6;padding-right:14px}
+#months {font-weight:600;font-size:14px;border:1px solid #cbd5cc;padding:6px 10px;max-width:220px}
+#range {font-size:13px;color:var(--muted)}
+.calc {display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;margin:20px 0 15px}
+.calc>div {position:relative;min-width:0}
+.calc>div+div::before {content:"−";position:absolute;left:-27px;bottom:3px;font-size:18px;color:#75827b}
+.calc>div:last-child::before {content:"="}
+.calc span {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}
+.dot {display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.other {background:#9baaac}.out {background:var(--amber)}.net {background:var(--green)}
+.calc b {display:block;font-size:clamp(20px,1.85vw,30px);letter-spacing:-.6px;line-height:1.4;font-weight:650;white-space:nowrap}
+.calc>div:last-child b {color:var(--green)}
+.bar {height:12px;border-radius:5px;display:flex;gap:3px;overflow:hidden;background:var(--paper)}
+.bar i[style*="0%"] {min-width:0}
+#flowNote {color:var(--muted);font-size:13px;margin-top:10px}
+.ledger {display:flex;flex-direction:column;min-width:0}
+.ledger .head {padding:18px var(--pad) 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#filters {display:flex;gap:2px;flex-wrap:wrap}
+#filters button {height:33px;font-size:13px;padding:0 10px;font-weight:600;color:var(--muted)}
+#filters [aria-pressed="true"],#filters [aria-pressed="true"]:hover {color:#005644;background:var(--mint)}
+.scroll {overflow-x:auto;flex:1}
+table {border-spacing:0;width:100%;text-align:left;font-size:14px;table-layout:fixed}
+th,td {padding:6px 6px;line-height:1.3}
+th {background:#f4f5ef;font-size:12px;color:var(--muted);font-weight:600;height:34px}
+th:first-child,td:first-child {width:13%;padding-left:var(--pad)}
+th:nth-child(2) {width:29%}
+th:nth-child(3) {width:16%}
+th:nth-child(4) {width:23%}
+th:last-child,td:last-child {width:19%;padding-right:var(--pad)}
+th:nth-child(3),td:nth-child(3),th:last-child,td:last-child {text-align:right}
+th:nth-child(4),td:nth-child(4) {padding-left:18px}
+td {height:clamp(45px,calc((100vh - 533px) / 5),65px);border-bottom:1px solid #eaeae3}
+td:first-child {color:var(--muted);font-size:13px}
+td:nth-child(2) {font-family:Consolas,"Courier New",monospace;font-size:12px;overflow-wrap:anywhere}
+td:nth-child(3),td:last-child {font-weight:600;white-space:nowrap}
+td .why {display:inline-block;font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:5px;background:#edf0ee;color:#425b5b}
+td .plus {background:var(--mint)} .positive,td .plus {color:#006854}
+td .negative {background:#fff0d9;color:#8a4715}
+td .debt {background:#e5ecf6;color:#2b4d77}
+.negative {color:var(--rust)}.zero {color:#71817e}
+td.empty {text-align:center!important;height:150px;white-space:normal}
+.pages {padding:9px var(--pad);color:var(--muted);font-size:13px;gap:10px}
+.pages .flex {gap:8px}
+.pages button {height:29px;width:31px;border:1px solid #d4d9d0;background:white}
+footer {padding:12px 0 14px;gap:20px;color:var(--muted);font-size:13px}
+footer .flex {gap:8px}
+#status {color:#286054;font-weight:600;white-space:nowrap}
+@media(min-height:850px) and (min-width:1101px) {
+  .flow,.hero {padding-top:26px;padding-bottom:26px}
+  .details {padding-top:24px;gap:22px}
+  .review {padding:23px 0 25px}
+  .ledger .head {padding-top:22px;padding-bottom:19px}
+  .calc {margin:23px 0}
+  #filters button {font-size:14px}
+}
+@media(max-height:799px),(max-width:1210px) {
+  :root {--gap:14px;--pad:21px}
+  .top .wrap {min-height:64px}
+  .hero {padding:18px var(--pad)}
+  .hero h2 {margin-top:12px}
+  .details {padding-top:15px;gap:12px}
+  .review {padding:13px 0 17px}
+  .flow {padding:16px var(--pad)}
+  .calc {margin:14px 0 12px}
+  .ledger .head {padding:14px var(--pad) 11px}
+  .pages {padding:8px var(--pad)}
+  footer {padding:10px 0}
+  #filters button {padding:0 8px}
+  td {height:clamp(42px,calc((100vh - 494px) / 5),54px)}
+}
+@media(max-height:735px),(max-width:1210px) {
+  :root {--gap:12px;--pad:18px}
+  .hero {padding:15px var(--pad)}
+  #room {font-size:54px}
+  #equation {margin-top:8px}
+  .details {padding-top:13px;gap:9px}
+  .note {padding:9px 12px}
+  .review {padding:11px 0 14px}
+  .income p,.review p,.policy,.note p {font-size:13px}
+  .income dd {font-size:16px}
+  .flow {padding:13px var(--pad)}
+  .calc {margin:12px 0}
+  .navlabel {display:none}
+  .ledger .head {padding:12px var(--pad) 10px}
+  #filters button {padding:0 7px;font-size:12.5px}
+  h2 {font-size:18px}
+  td {height:clamp(40px,calc((100vh - 474px) / 5),51px);font-size:13px}
+  .pages {padding:7px var(--pad)}
+}
+@media(max-width:1130px) {
+  .identity {display:none}
+  .ledger .head {flex-wrap:wrap}
+  .flow h2 .eyebrow {display:none}
+  .calc b {font-size:19px}
+  .calc span {font-size:13px}
+  td .why {padding:4px;font-size:12px}
+  td:nth-child(4),th:nth-child(4) {padding-left:9px}
+  table {min-width:670px}
+}
+@media(max-width:960px) {
+  :root {--pad:21px}
+  .wrap {max-width:830px}
+  .top .wrap {flex-wrap:wrap;padding:10px 0;gap:8px}
+  .case {order:3;flex:0 0 100%;justify-content:space-between}
+  .navlabel {display:block}
+  .nav select {min-width:165px}
+  main {grid-template-columns:1fr}
+  .hero {padding:20px var(--pad)}
+  .details {gap:16px}
+  .flow h2 .eyebrow {display:inline}
+  footer {flex-wrap:wrap;gap:8px}
+}
+@media(max-width:640px) {
+  :root {--pad:16px}
+  .wrap {width:94%}
+  .end {gap:8px}
+  h1 {font-size:27px}
+  .brand {gap:5px}
+  .brand svg {width:30px}
+  .langs button {min-width:37px}
+  #audit {font-size:12px;gap:5px}
+  .nav select {max-width:190px;font-size:13px}
+  .navlabel {font-size:10px;letter-spacing:0;margin-right:4px}
+  .flow .spread {flex-wrap:wrap;gap:10px}
+  .flow .end {width:100%;justify-content:space-between}
+  .calc {grid-template-columns:1fr 1fr;gap:11px 35px}
+  .calc>div:nth-child(3)::before {display:none}
+  .calc b {font-size:20px}
+  .calc span {font-size:13px}
+  table {min-width:0}
+  thead {display:none}
+  table,tbody {display:block}
+  tr {display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px var(--pad);
+      border-top:1px solid var(--line);gap:6px}
+  tr td,td:first-child,td:last-child,td:nth-child(4) {height:auto;border:0;padding:0;text-align:left}
+  td:nth-child(2) {grid-column:1/-1;grid-row:2}
+  td:first-child {grid-column:1;grid-row:1}
+  td:nth-child(3),td:last-child {text-align:right}
+  td:nth-child(3) {grid-column:2;grid-row:1}
+  td:last-child::before {content:attr(data-label) " ";font-weight:400;font-size:12px;color:var(--muted)}
+  td.empty {grid-column:1/-1}
+  .pages {border-top:1px solid var(--line)}
+  #filters button {height:32px}
+  #room {font-size:50px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5m0-9v2" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="38" height="39" viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#073e3e" d="M2 5 17 9V37L2 32ZM21 9l16-5v28l-16 5Z"/>
+        <path fill="#ffb93e" d="m6 1 13 4L33 1v4L19 9 6 5Z"/>
+        <path d="m10 19 8 7 12-13" stroke="#fffcf2" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <h1>Hisaab</h1>
+      <div class="identity">Paycheque Finder<small>ZETA &nbsp;·&nbsp; TB-003 &nbsp;·&nbsp; PS-01</small></div>
+    </div>
+    <div class="case flex">
+      <label class="navlabel" for="case" data-t="case"></label>
+      <div class="nav">
+        <button class="icon" id="backCase"><svg width="17" height="17" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+        <select id="case"></select>
+        <button class="icon" id="nextCase"><svg width="17" height="17"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="end">
+      <div class="langs">
+        <button id="en" lang="en" aria-label="English">EN</button>
+        <button id="hi" lang="hi">हिन्दी</button>
+      </div>
+      <button id="audit" role="switch" data-t="audit"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card borrower" aria-labelledby="decision">
+    <div class="hero">
+      <div class="eyebrow" data-t="borrower"></div>
+      <h2 id="decision" data-t="headroom"></h2>
+      <div id="room" class="serif" aria-live="polite"></div>
+      <div id="equation"></div>
+    </div>
+    <div class="details">
+      <div class="income">
+        <dl>
+          <div><dt data-t="stable"></dt><dd id="stable"></dd></div>
+          <div><dt data-t="lower"></dt><dd id="lower"></dd></div>
+        </dl>
+        <p data-t="estimate"></p>
+      </div>
+      <div class="note" id="note">
+        <h3><svg width="18" height="18"><use href="#info"/></svg><span id="noteTitle"></span></h3>
+        <p id="noteText"></p>
+      </div>
+      <div class="review" id="policy">
+        <h3 data-t="limitTitle"></h3>
+        <p data-t="limitText"></p>
+      </div>
+      <div class="review" id="comparison" hidden>
+        <div class="eyebrow" data-t="compare"></div>
+        <dl>
+          <div><dt data-t="trueIncome"></dt><dd id="trueIncome"></dd></div>
+          <div><dt data-t="trueEmi"></dt><dd id="trueEmi"></dd></div>
+          <div><dt data-t="naive"></dt><dd id="naive"></dd></div>
+        </dl>
+        <p data-t="baseline"></p>
+        <p id="check" style="font-weight:600;color:var(--green)"></p>
+      </div>
+    </div>
+  </section>
+  <section class="card flow" aria-labelledby="statement">
+    <div class="spread">
+      <h2><span class="eyebrow" data-t="analyst"></span><span id="statement" data-t="statement"></span></h2>
+      <div class="end"><div id="range"></div><select id="months"></select></div>
+    </div>
+    <div class="calc">
+      <div><span data-t="credits"></span><b id="credits"></b></div>
+      <div><span><i class="dot other"></i><span data-t="skipped"></span></span><b id="skipped"></b></div>
+      <div><span><i class="dot out"></i><span data-t="costs"></span></span><b id="costs"></b></div>
+      <div><span><i class="dot net"></i><span data-t="net"></span></span><b id="net"></b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barOther" class="other"></i><i id="barCost" class="out"></i><i id="barNet" class="net"></i></div>
+    <div id="flowNote"></div>
+  </section>
+  <section class="card ledger" aria-labelledby="evidence">
+    <div class="head"><h2 id="evidence" data-t="evidence"></h2><div id="filters"></div></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th data-t="date"></th><th data-t="entry"></th><th data-t="amount"></th><th data-t="reason"></th><th data-t="effect"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pages spread">
+      <span id="showing" aria-live="polite"></span>
+      <div class="flex">
+        <button id="prev"><svg width="16" height="16" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+        <span id="page"></span>
+        <button id="next"><svg width="16" height="16"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap spread">
+  <div class="flex"><svg width="17" height="17"><use href="#info"/></svg><span data-t="disclaimer"></span></div>
+  <span id="status" data-t="offline"></span>
+</footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+const [cases, audits] = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const set = (id,value) => {$(id).textContent=value};
+const text = {
+  case:["Synthetic case","काल्पनिक खाता"], audit:["Audit","जाँच"],
+  backCase:["Previous case","पिछला खाता"], nextCase:["Next case","अगला खाता"],
+  prev:["Previous page","पिछला पन्ना"], next:["Next page","अगला पन्ना"],
+  borrower:["For the borrower · Per month","आपके लिए · हर महीने"],
+  headroom:["Room for a new EMI","नई किस्त के लिए बची रकम"],
+  cap:["total limit","कुल सीमा"], emi:["existing EMIs","मौजूदा किस्तें"],
+  stable:["Usual monthly income","सामान्य मासिक कमाई"],
+  lower:["Cautious estimate","कमाई का निचला अनुमान"],
+  estimate:["We combine typical earnings after work costs with the monthly average. Unclear deposits or a short history reduce the cautious estimate.",
+            "काम का खर्च घटाकर हम सामान्य कमाई और मासिक औसत, दोनों देखते हैं। कम जानकारी या अस्पष्ट जमा से निचला अनुमान घटता है।"],
+  limitTitle:["How we set the limit","किस्त की सीमा कैसे तय हुई"],
+  limitText:["We give lending too much three times the weight of lending too little. Existing EMIs use up part of the total limit.",
+             "हम ज़्यादा कर्ज़ देने के जोखिम को कम कर्ज़ देने से तीन गुना वज़न देते हैं। कुल सीमा से पुरानी किस्तें घटती हैं।"],
+  compare:["Audit · After estimation","जाँच · अनुमान के बाद"],
+  trueIncome:["Actual monthly income","वास्तविक मासिक कमाई"],
+  trueEmi:["Actual existing EMIs","वास्तविक मौजूदा किस्तें"],
+  naive:["All-credit EMI limit","सभी जमा पर किस्त सीमा"],
+  baseline:["30% of median monthly credits, counting only months with deposits.",
+    "जिन महीनों में पैसा आया, उनकी कुल मासिक जमा की माध्यिका का 30%।"],
+  missing:["Unavailable","उपलब्ध नहीं"],
+  thin:["Check the short history","अधूरी जानकारी की जाँच करें"],
+  single:["Only one month is visible. It may be incomplete or unusual. Check another month.",
+    "सिर्फ़ एक महीने का ब्योरा है। यह अधूरा हो सकता है या कमाई अलग हो सकती है। एक और महीना देखें।"],
+  partial:["Some months may be missing or incomplete. Check a longer statement.",
+    "कुछ महीने ग़ायब या अधूरे हो सकते हैं। अधिक महीनों का ब्योरा देखें।"],
+  noEmi:["No regular EMI was found. Confirm other loans.","नियमित किस्त नहीं दिखी। दूसरे कर्ज़ की जाँच करें।"],
+  review:["Review before borrowing","कर्ज़ लेने से पहले जाँच करें"],
+  over:["Existing EMIs exceed the limit by ","मौजूदा किस्तें सीमा से "],
+  overEnd:[". No room for a new EMI."," ज़्यादा हैं। नई किस्त की गुंजाइश नहीं है।"],
+  zero:["No room for a new EMI. Check income and repayments.","नई किस्त की गुंजाइश नहीं है। कमाई और भुगतान की जाँच करें।"],
+  check:["Allow for rent, food and payments made from other accounts.","किराया, राशन और दूसरे खातों से होने वाले भुगतान भी जोड़ें।"],
+  analyst:["Analyst","समीक्षक"], statement:["Statement breakdown","खाते का हिसाब"],
+  months:["Filter the evidence by month","महीने के अनुसार लेनदेन देखें"],
+  totalMonths:["months","महीने"], chooseAll:["All","सभी"],
+  credits:["Total credits","कुल जमा"], skipped:["Left out","हटाई गई जमा"],
+  costs:["Work costs","काम का खर्च"], net:["Net earnings","शुद्ध कमाई"],
+  flowNote:[" in work receipts before costs. The estimate uses the full history.",
+            " काम से मिले, खर्च घटाने से पहले। अनुमान पूरे ब्योरे पर आधारित है।"],
+  evidence:["Transactions","लेनदेन"], key:["Key rows","मुख्य"], all:["All","सभी"],
+  income:["Earnings","कमाई"], excluded:["Excluded","हटाई गई जमा"], cost:["Costs","खर्च"], debt:["EMIs","किस्तें"],
+  date:["Date","तारीख़"], entry:["Bank description","बैंक का विवरण"], amount:["Amount","रकम"],
+  reason:["Why","कारण"], effect:["Income effect","कमाई पर असर"],
+  earned:["Work payment","काम की रकम"], possible:["Unclear deposit","अस्पष्ट जमा"], self:["Own transfer","अपने खातों में लेनदेन"],
+  loop:["Money sent back","रकम वापस गई"], loan:["Loan received","कर्ज़ की रकम"], refund:["Refund","पैसे वापस मिले"],
+  support:["Personal support","निजी मदद"], redeposit:["Cash put back","नकदी दोबारा जमा"], windfall:["One-off credit","एक बार की जमा"],
+  workCost:["Work cost","काम का खर्च"], existing:["Loan instalment","कर्ज़ की किस्त"], spend:["Other spending","अन्य खर्च"],
+  reversal:["Reversed entry","रद्द लेनदेन"], other:["Other","अन्य"],
+  sample:["Selected from","कुल"], sampleEnd:["transactions","लेनदेन में से चुने गए"],
+  noRows:["No matching transactions","ऐसा कोई लेनदेन नहीं मिला"],
+  disclaimer:["Estimate only. This is not a loan offer. Check living costs and debts missing from the statement.",
+              "यह सिर्फ़ अनुमान है, कर्ज़ का प्रस्ताव नहीं। घर के खर्च और खाते में न दिखने वाले कर्ज़ भी जाँचें।"],
+  offline:["Synthetic data · Offline","काल्पनिक आँकड़े · ऑफ़लाइन"]
+};
+const params = new URLSearchParams(location.search);
+let idx = Math.max(0, cases.findIndex(c => c.id === params.get("case")));
+let hi = params.get("lang") === "hi", audit = params.get("audit") === "1";
+const filters = ["key","all","income","excluded","cost","emi"];
+let filter = filters.includes(params.get("filter")) ? params.get("filter") : "key";
+let month = params.get("month") || "", page = 0, visible=[];
+const t = key => text[key][hi?1:0];
+const base = new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});
+const precise = new Intl.NumberFormat("en-IN",{minimumFractionDigits:2, maximumFractionDigits:2});
+function fmt(value,signed=false) {
+  if(value==null) return t("missing");
+  const n=Math.round(Math.abs(value)*100)/100;
+  return (n && value<0?"−":n && signed?"+":"")+"₹"+(Number.isInteger(n)?base:precise).format(n);
+}
+function date(s,year=false,onlyMonth=false) {
+  return new Date(s+(onlyMonth?"-01":"")+"T12:00:00Z").toLocaleDateString(hi?"hi-IN":"en-IN",{
+    day:onlyMonth?undefined:"numeric",month:"short",year:year?"numeric":undefined,timeZone:"UTC"});
+}
+function add(el,tag,value,cls="") {
+  const node=document.createElement(tag);
+  node.textContent=value;
+  node.className=cls;
+  el.append(node);
+  return node;
+}
+function option(el,value,label) {
+  const opt=add(el,"option",label);
+  opt.value=value;
+}
+function syncUrl() {
+  const q = new URLSearchParams({case:cases[idx].id,lang:hi?"hi":"en",filter});
+  if (audit) q.set("audit","1");
+  if (month) q.set("month",month);
+  try {history.replaceState(null,"","?"+q)} catch(e) { /* Local file may forbid URL changes. */ }
+}
+function decision(c) {
+  const room = Math.max(0,c.cap-c.emi);
+  const [whole,paise]=fmt(room).split(".");
+  set("room",whole);
+  if (paise) add($("room"),"span","."+paise);
+  const eq=$("equation");
+  eq.replaceChildren();
+  for (const key of ["cap","emi"]) {
+    if(key==="emi") add(eq,"span","−","minus");
+    const line=add(eq,"span","");
+    add(line,"b",fmt(c[key]));
+    line.append(" "+t(key));
+  }
+  for (const key of ["stable","lower"]) set(key,fmt(c[key]));
+  const notes=[];
+  // Triage a large uncertain share using statement evidence only, before displaying any answer.
+  const unknown=c.rows.filter(r=>r[4]==='possible' && r[5]>0);
+  const verify=unknown.length>0 && unknown.reduce((s,r)=>s+r[5],0)>=0.25*c.months.reduce((s,m)=>s+m.gross,0);
+  if(verify){
+    const same=unknown.every(r=>r[3]===unknown[0][3]);
+    const amt=fmt(unknown[0][3]);
+    set("decision",hi?"अनुमान है · जमा की जाँच करें":"Provisional · verify deposits");
+    const pair=same && unknown.length===2;
+    notes.push(hi
+      ? (pair?amt+" की दोनों जमाओं का स्रोत जाँचें।":"अस्पष्ट जमाओं का स्रोत जाँचें।")+" उधार की रकम कमाई नहीं है।"
+      : (pair?"Verify both "+amt+" deposits":"Check the source of unclear deposits")+" before relying on this estimate.");
+  }
+  if (c.emi>c.cap) notes.push(t("over")+fmt(c.emi-c.cap)+t("overEnd"));
+  else if (!room) notes.push(t("zero"));
+  if (c.months.length===1) notes.push(t("single"));
+  else if (c.thin) notes.push(t("partial"));
+  if(!c.emi && !verify) notes.push(t("noEmi"));
+  set("noteTitle",t(c.thin && room>0?"thin":"review"));
+  set("noteText",notes.join(" ")||t("check"));
+  $("policy").hidden=audit;
+  $("comparison").hidden=!audit;
+  ["trueIncome","trueEmi","naive"].forEach((k,i)=>set(k,audit?fmt(audits[idx][i]):""));
+  $("check").hidden=!c.check;
+  if(c.check){
+    const [amount,when,earned,newCap]=c.check;
+    const note=hi ? date(when)+" के "+fmt(amount)+(earned?" कमाई होते":" अपनी रकम होती")+" तो कुल सीमा "+fmt(newCap)+" होती।"
+      : "If "+fmt(amount)+" on "+date(when)+(earned?" were earnings":" were a self-transfer")+", the total cap would be "+fmt(newCap)+".";
+    set("check",note);
+  }
+}
+function breakdown(c) {
+  const months = c.months.map(m=>m.month);
+  if (!months.includes(month)) month="";
+  const select=$("months");
+  select.replaceChildren();
+  if (months.length>1) option(select,"",t("chooseAll")+" "+months.length+" "+t("totalMonths"));
+  months.forEach(m=>option(select,m,date(m,true,true)));
+  select.value=month;
+  select.hidden=months.length===1;
+  visible=c.rows.filter(r=>!month||r[0].startsWith(month));
+  set("range",date(visible[0][0],true)+" – "+date(visible[visible.length-1][0],true));
+  const sum=fn => visible.reduce((total,r)=>total+Math.round(100*fn(r)),0)/100;
+  const credits=sum(r=>Math.max(0,r[3]));
+  const gross=sum(r=>Math.max(0,r[5]));
+  const costs=sum(r=>Math.max(0,-r[5]));
+  const skipped=credits-gross, net=gross-costs;
+  Object.entries({credits,skipped,costs,net}).forEach(([k,v])=>set(k,fmt(v)));
+  Object.entries({barOther:skipped,barCost:Math.min(gross,costs),barNet:net}).forEach(([k,v])=>{
+    $(k).style.flex=String(Math.max(v,0));
+    $(k).hidden=v<=.001;
+  });
+  document.querySelector(".bar").hidden=net<0;
+  const hasUnknown=visible.some(r=>r[4]==="possible"&&r[5]>0);
+  const note=hi?" अनुमानित रसीदों में अस्पष्ट जमा भी हैं। अनुमान पूरे खाते पर आधारित है।":" estimated receipts including unclear deposits. The estimate uses the full history.";
+  set("flowNote",fmt(gross)+(hasUnknown?note:t("flowNote")));
+}
+function excluded(r) {return r[3]>0 && r[3]-r[5]>.004}
+function highlights(rows) {
+  // Prefer examples of each treatment. The complete ledger keeps its original order.
+  const chosen=[];
+  const largest=rows.slice().sort((a,b)=>Math.abs(b[3])-Math.abs(a[3]));
+  function take(test) {
+    const row=largest.find(r=>!chosen.includes(r) && test(r));
+    if(row) chosen.push(row);
+  }
+  take(r=>r[5]>0);
+  take(excluded);
+  take(r=>r[5]<0);
+  take(r=>r[4]==="emi");
+  while(chosen.length<Math.min(5,rows.length)) {
+    const n=chosen.length;
+    take(r=>r[3]>0 && !chosen.some(x=>x[4]===r[4]));
+    if(chosen.length===n) take(()=>true);
+  }
+  return chosen;
+}
+function ledger() {
+  const selected={
+    key:()=>highlights(visible),all:()=>visible,income:()=>visible.filter(r=>r[5]>0),
+    excluded:()=>visible.filter(excluded),cost:()=>visible.filter(r=>r[5]<0),
+    emi:()=>visible.filter(r=>r[4]==="emi")
+  }[filter]();
+  const body=$("rows");
+  body.replaceChildren();
+  const start=page*5,end=Math.min(start+5,selected.length);
+  for (const [day,mode,narration,amount,code,counted] of selected.slice(start,end)) {
+    const tr=add(body,"tr","");
+    add(tr,"td",date(day)).title=day;
+    add(tr,"td",narration||mode).title=mode+" · "+narration;
+    add(tr,"td",fmt(amount,true));
+    const role=code==="cost"?"workCost":code==="emi"?"existing":code;
+    const cls=counted>0?"plus":counted<0?"negative":code==="emi"?"debt":"";
+    add(add(tr,"td",""),"span",t(text[role]?role:"other"),"why "+cls);
+    const effect=add(tr,"td",fmt(counted,true),counted>0?"positive":counted<0?"negative":"zero");
+    effect.dataset.label=t("effect");
+  }
+  if(!selected.length) add(add(body,"tr",""),"td",t("noRows"),"empty").colSpan=5;
+  const total=selected.length;
+  set("showing",filter==="key"?
+    (hi?t("sample")+" "+visible.length+" "+t("sampleEnd")+" "+total:total+" selected from "+visible.length+" "+t("sampleEnd")):
+    (total?(start+1)+"–"+end+" / "+total:"0")+" "+(hi?"लेनदेन":t("sampleEnd")));
+  set("page",(page+1)+" / "+Math.max(1,Math.ceil(total/5)));
+  $("prev").disabled=page===0;
+  $("next").disabled=end===total;
+  for(const k of filters) $("filter-"+k).setAttribute("aria-pressed",String(k===filter));
+  syncUrl();
+}
+function render() {
+  document.documentElement.lang=hi?"hi":"en";
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  for (const k of ["backCase","nextCase","prev","next","months"]) {
+    $(k).setAttribute("aria-label",t(k)); $(k).title=t(k);
+  }
+  $("hi").setAttribute("aria-pressed",String(hi));
+  $("en").setAttribute("aria-pressed",String(!hi));
+  $("audit").setAttribute("aria-checked",String(audit));
+  $("case").value=String(idx);
+  $("backCase").disabled=idx===0;
+  $("nextCase").disabled=idx===cases.length-1;
+  const c=cases[idx];
+  decision(c);
+  breakdown(c);
+  for(const key of filters) set("filter-"+key,t(key==="emi"?"debt":key)+(key==="all"?" "+visible.length:""));
+  ledger();
+}
+function choose(n) {idx=n;page=0;month="";render()}
+cases.forEach((c,i)=>option($("case"),String(i),String(i+1).padStart(2,"0")+"  ·  "+c.id));
+for (const key of filters) {
+  const button=add($("filters"),"button","");
+  button.id="filter-"+key;
+  button.onclick=()=>{filter=key;page=0;ledger()};
+}
+$("case").onchange=e=>choose(Number(e.target.value));
+$("backCase").onclick=()=>choose(idx-1);
+$("nextCase").onclick=()=>choose(idx+1);
+$("hi").onclick=()=>{hi=true;render()};
+$("en").onclick=()=>{hi=false;render()};
+$("audit").onclick=()=>{audit=!audit;render()};
+$("months").onchange=e=>{month=e.target.value;page=0;render()};
+$("prev").onclick=()=>{page--;ledger()};
+$("next").onclick=()=>{page++;ledger()};
+render();
+</script>
+</body>
+</html>

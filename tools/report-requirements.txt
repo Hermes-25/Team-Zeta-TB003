@@ -1,0 +1,4 @@
+# Optional document build environment only. Never installed by the scorer.
+reportlab==4.4.9
+pillow==13.0.0
+charset-normalizer==3.5.2

@@ -1,0 +1,9 @@
+# Team Zeta · TB-003 · PS-01
+
+These 100 fictional accounts span delivery, seasonal labour, tutoring, tailoring, produce, kirana retail, tiffin service, bike repairs, design and salary plus rides. We crossed each trade with ten patterns, including ordinary activity, sweeps, support, reversals, redeposits, reimbursed travel, maturing deposits, pooled funds, bullet loans and peak demand. Each trade has two statements apiece of 1, 2, 5 and 6 months and one apiece of 3 and 4 months.
+
+We assumed all work proceeds and direct costs hit the account. Count customer payments (including merchant QR receipts), salary, settlements and cash sales banked with a work purpose on the pay-in slip. Subtract identifiable operating inputs such as stock, supplies, equipment hire and work transport. Divide by observed months and round to paise. A peak counts in full. Exclude other credits using narration, counterparties, amount matches and reversals. Ignore household expenses, debt service and withdrawals in this earnings calculation. Existing EMI sums successful monthly loan instalments. A reversed debit followed by a retry counts once. Life premiums and a bullet draw add no monthly EMI.
+
+We generated 60 alternatives per trade and pattern, then kept one difficult example per pair using four votes across five reference methods. A sixth policy tests sensitivity. This deliberately selected set cannot estimate real borrower prevalence. No personal statements or real identifiers were used. Payment sizes draw on aggregate NPCI statistics. We simulate opening savings where needed. Purpose tags are unusually informative.
+
+From the repository root, run `python -m arena.challenge` to rebuild or append `--check` to audit. See `arena/challenge.md` for assumptions, `report/proof.csv` for one-based transaction numbers and `report/zoo.json` for random controls and scores.

@@ -1,0 +1,100 @@
+{
+  "python": "3.11.9",
+  "system": "Windows",
+  "model_dir_bytes": 0,
+  "sample10": {
+    "cases": 50,
+    "transactions": 3950,
+    "seconds": [
+      0.2548,
+      0.2371
+    ],
+    "byte_identical": true,
+    "sha256": "11fde5cedcb38b4c52c866728b4a26d1a7a3ef8cb89202e10645f63e8d8659b4"
+  },
+  "own10": {
+    "cases": 1000,
+    "transactions": 141160,
+    "seconds": [
+      2.1053,
+      2.1756
+    ],
+    "byte_identical": true,
+    "sha256": "026c3ac11cb19340effd8bb9d4aa0224276930e575bb02f5e1bb7e6f966e8502"
+  },
+  "stress": {
+    "cases": 17,
+    "transactions": 80,
+    "seconds": [
+      0.2078,
+      0.2126
+    ],
+    "byte_identical": true,
+    "sha256": "5f5347fb71279325c4651e02fdf81df5c4d3dde46280d5ffbb86173dc0429e00"
+  },
+  "invariants": 100,
+  "own": {
+    "score": 100.0,
+    "over": 0.0,
+    "under": 0.0,
+    "coverage": 1.0,
+    "degradation": 0,
+    "mape": 0.014849387112744968,
+    "short": 0.02376284038447854,
+    "long": 0.008635694850490122,
+    "emi_mae": 0.0,
+    "bound_ratio": 0.6677334795448879,
+    "over_pts": 0.0,
+    "under_pts": 0.0,
+    "coverage_pts": 0,
+    "degradation_pts": 0
+  },
+  "sample": {
+    "score": 100.0,
+    "over": 0.0,
+    "under": 0.0,
+    "coverage": 1.0,
+    "degradation": 0,
+    "mape": 0.09841046580640013,
+    "short": 0.06760233023937474,
+    "long": 0.29474081632653054,
+    "emi_mae": 0.0,
+    "bound_ratio": 0.6896366255230054,
+    "over_pts": 0.0,
+    "under_pts": 0.0,
+    "coverage_pts": 0,
+    "degradation_pts": 0
+  },
+  "sample_base": {
+    "score": 30.0,
+    "over": 0.2,
+    "under": 0.0,
+    "coverage": 0.8,
+    "degradation": 0,
+    "mape": 0.22548002075714638,
+    "short": 0.09957052760136789,
+    "long": 0.11209999999999999,
+    "emi_mae": 0.0,
+    "bound_ratio": 0.9192845414001446,
+    "over_pts": 60.0,
+    "under_pts": 0.0,
+    "coverage_pts": 9.999999999999998,
+    "degradation_pts": 0
+  },
+  "own_base": {
+    "score": 0,
+    "over": 0.9,
+    "under": 0.0,
+    "coverage": 0.16,
+    "degradation": 0.45506296919841815,
+    "mape": 1.4229309031946833,
+    "short": 1.705431433346383,
+    "long": 1.1503684641479648,
+    "emi_mae": 851.515,
+    "bound_ratio": 1.706395588495072,
+    "over_pts": 270.0,
+    "under_pts": 0.0,
+    "coverage_pts": 74.0,
+    "degradation_pts": 45.506296919841816
+  }
+}
